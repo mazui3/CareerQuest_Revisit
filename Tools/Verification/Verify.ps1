@@ -4,6 +4,7 @@ $taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 Push-Location $taskRoot
 $previousMonoPath = $env:MONO_PATH
 try {
+    & (Join-Path $PSScriptRoot 'ValidateAssetLayout.ps1')
     & (Join-Path $PSScriptRoot 'ValidateContent.ps1')
     & (Join-Path $PSScriptRoot 'ValidateActions.ps1')
     & (Join-Path $PSScriptRoot 'ValidatePlayerComposition.ps1')

@@ -14,7 +14,7 @@ foreach ($taskPath in $taskRetired.Keys) {
     }
 }
 $taskGuidPattern = ($taskRetired.Values | ForEach-Object { [regex]::Escape($_) }) -join '|'
-$taskAssets = foreach ($taskDirectory in @('Assets/Scenes','Assets/Prefabs','Assets/UI','Assets/Resources')) {
+$taskAssets = foreach ($taskDirectory in @('Assets/Scenes','Assets/Prefabs','Assets/UI','Assets/Resources','Assets/Data')) {
     Get-ChildItem -LiteralPath (Join-Path $taskRoot $taskDirectory) -Recurse -File |
         Where-Object Extension -in @('.unity','.prefab','.asset','.playable')
 }
@@ -35,7 +35,10 @@ $taskDeletedIds = @{
     'Assets/Scenes/MiniLevels.unity' = @(1216769858,1216769859,1216769860)
 }
 foreach ($taskPath in $taskDeletedIds.Keys) {
-    $taskSource = [System.IO.File]::ReadAllText((Join-Path $taskRoot $taskPath))
+    $taskScenePath = Join-Path $taskRoot $taskPath
+    # An old sample scene may itself have been removed; there are then no objects to audit.
+    if (!(Test-Path -LiteralPath $taskScenePath)) { continue }
+    $taskSource = [System.IO.File]::ReadAllText($taskScenePath)
     foreach ($taskId in $taskDeletedIds[$taskPath]) {
         if ($taskSource -match ('fileID: ' + $taskId + '[,}]')) { throw ('Dangling removed object reference: ' + $taskPath + ' / ' + $taskId) }
     }

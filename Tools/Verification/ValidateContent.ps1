@@ -18,6 +18,9 @@ foreach ($taskFile in Get-ChildItem (Join-Path $taskRoot 'Assets/Scripts/Manager
 $taskBuildSettings = [System.IO.File]::ReadAllText((Join-Path $taskRoot 'ProjectSettings/EditorBuildSettings.asset'))
 foreach ($taskMatch in [regex]::Matches($taskCatalog, '(?m)^    Scene: ([^\r\n]+)$')) {
     $taskScene = $taskMatch.Groups[1].Value
+    if (!(Test-Path -LiteralPath (Join-Path $taskRoot ('Assets/Scenes/' + $taskScene + '.unity')))) {
+        throw ('Configured route scene is missing: ' + $taskScene)
+    }
     if ($taskBuildSettings -notmatch ('enabled: 1\r?\n    path: Assets/Scenes/' + [regex]::Escape($taskScene) + '\.unity')) {
         throw ('Route scene is not enabled in Build Settings: ' + $taskScene)
     }

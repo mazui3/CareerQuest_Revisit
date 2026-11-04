@@ -39,7 +39,7 @@ foreach ($taskVariant in @('_default','_tie','_socks','_tieAndSocks')) {
     }
 }
 foreach ($taskAction in @('Sneeze','Wave','Dash')) {
-    $taskGuid = [regex]::Match([IO.File]::ReadAllText((Join-Path $taskRoot ('Assets/Resources/CareerQuest/Actions/' + $taskAction + '.asset.meta'))), 'guid: ([a-f0-9]+)').Groups[1].Value
+    $taskGuid = [regex]::Match([IO.File]::ReadAllText((Join-Path $taskRoot ('Assets/Data/Actions/' + $taskAction + '.asset.meta'))), 'guid: ([a-f0-9]+)').Groups[1].Value
     if ($taskController -notmatch ('(?m)^    ' + $taskAction + ': \{fileID: 11400000, guid: ' + $taskGuid + ', type: 2\}')) {
         throw ('Action definition is not directly assigned: ' + $taskAction)
     }

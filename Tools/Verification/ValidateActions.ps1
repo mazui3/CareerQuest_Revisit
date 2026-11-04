@@ -1,10 +1,10 @@
 $ErrorActionPreference = 'Stop'
 $taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $taskDefinitionGuid = [regex]::Match([IO.File]::ReadAllText((Join-Path $taskRoot 'Assets/Scripts/Content/PlayerActionDefinition.cs.meta')), 'guid: ([a-f0-9]+)').Groups[1].Value
-$taskAnimator = [IO.File]::ReadAllText((Join-Path $taskRoot 'Assets/Animation/PlayerDefault.controller'))
+$taskAnimator = [IO.File]::ReadAllText((Join-Path $taskRoot 'Assets/Art/Animations/PlayerDefault.controller'))
 $taskActionNames = @('Sneeze', 'Wave', 'Dash')
 $taskAudioClips = @{}
-foreach ($taskMeta in Get-ChildItem (Join-Path $taskRoot 'Assets/Music/sfx') -File -Filter *.meta) {
+foreach ($taskMeta in Get-ChildItem (Join-Path $taskRoot 'Assets/Audio/SFX') -File -Filter *.meta) {
     $taskMetaSource = [IO.File]::ReadAllText($taskMeta.FullName)
     if ($taskMetaSource -notmatch '(?m)^AudioImporter:') { continue }
     $taskClipPath = $taskMeta.FullName.Substring(0, $taskMeta.FullName.Length - 5)
@@ -14,12 +14,12 @@ foreach ($taskMeta in Get-ChildItem (Join-Path $taskRoot 'Assets/Music/sfx') -Fi
 }
 for ($taskIndex = 0; $taskIndex -lt $taskActionNames.Count; $taskIndex++) {
     $taskName = $taskActionNames[$taskIndex]
-    $taskPath = Join-Path $taskRoot ('Assets/Resources/CareerQuest/Actions/' + $taskName + '.asset')
+    $taskPath = Join-Path $taskRoot ('Assets/Data/Actions/' + $taskName + '.asset')
     $taskAsset = [IO.File]::ReadAllText($taskPath)
     if ($taskAsset -notmatch ('m_Script: \{fileID: 11500000, guid: ' + $taskDefinitionGuid + ', type: 3\}')) {
         throw ('Invalid action script reference: ' + $taskName)
     }
-    if ($taskAsset -notmatch ('(?m)^  Id: ' + $taskIndex + '\r?$')) { throw ('Action ID does not match Resources lookup: ' + $taskName) }
+    if ($taskAsset -notmatch ('(?m)^  Id: ' + $taskIndex + '\r?$')) { throw ('Action ID does not match its definition: ' + $taskName) }
     $taskTimings = @{}
     foreach ($taskField in @('Duration', 'EffectDelay', 'Cooldown')) {
         $taskMatch = [regex]::Match($taskAsset, ('(?m)^  ' + $taskField + ': ([^\r\n]+)'))

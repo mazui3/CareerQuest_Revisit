@@ -16,6 +16,8 @@
 
 ## UIKit 接入
 
+图片、动画、音频及 Action 配置已归类到 Art / Audio / Data；GameContent 的 Resources 加载入口保持原位。完整目录与加载约定见 [资源目录说明](Asset-Structure.md)。
+
 打开 `Assets/Resources/CareerQuest/GameContent.asset`：
 
 - `Use UIKit` 保持开启，由常驻 GameplayUIService 打开新面板，不依赖关卡中的旧 UIManager。
@@ -87,7 +89,7 @@ Controller 禁用时统一取消动作、清空冷却、解除输入订阅/锁�
 | 动作参数 | `PlayerActionDefinition` ScriptableObject；时长、效果触发点、冷却、移动条件、移动/跳跃限制、动画参数 |
 | 每个角色的执行状态 | `PlayerActionRuntime`；当前执行、效果是否已触发、各技能冷却和本关启用状态，不保存到磁盘 |
 
-现有配置位于 `Assets/Resources/CareerQuest/Actions`，直接绑定在 PlayerController 的 `Action Settings` 中的 Sneeze / Wave / Dash 字段，不再按路径调用 Resources.Load。可以指定同 ID 的专用配置；运行中的状态使用参数快照，修改配置后重新运行即可生效。
+现有配置位于 `Assets/Data/Actions`，直接绑定在 PlayerController 的 `Action Settings` 中的 Sneeze / Wave / Dash 字段，不再按路径调用 Resources.Load。可以指定同 ID 的专用配置；运行中的状态使用参数快照，修改配置后重新运行即可生效。
 
 | 配置资产 | 动作时长 | 效果延迟 | 冷却（从出手开始） | 发动条件 |
 |---|---|---|---|---|
@@ -97,7 +99,7 @@ Controller 禁用时统一取消动作、清空冷却、解除输入订阅/锁�
 
 ### 动作音效
 
-三个 Action 资产的 `Start Sound` 直接引用你放在 `Assets/Music/sfx` 中的音频，`Sound Volume` 配置单个动作的音量（0–1）：
+三个 Action 资产的 `Start Sound` 直接引用 `Assets/Audio/SFX` 中的音频，`Sound Volume` 配置单个动作的音量（0–1）：
 
 | 动作 | 音频 |
 |---|---|
@@ -107,7 +109,7 @@ Controller 禁用时统一取消动作、清空冷却、解除输入订阅/锁�
 
 音效由已导入的 QFramework AudioKit 播放，在动作成功发动并完成 Begin 后触发一次；冷却、对白锁、未解锁或其他动作占用导致的失败输入不会播放。自动喷嚏教学也走同一入口。播放不要求附近存在目标，短音效自然播放结束，独立于动作持续时间；现有主音量通过 AudioListener 控制它们。Player prefab 仍只挂三个脚本组件。
 
-音频保留在原目录，没有使用字符串路径加载。更换或调整音量时编辑对应的 Sneeze / Wave / Dash 资产即可。`clearingThroat.mp3` 和 `laser.mp3` 暂未接入。本轮检查包含音频文件、导入 GUID、配置引用和音量范围；实际听感需在 Unity 中确认。
+音频已按资源目录整理到 Audio/SFX，没有使用字符串路径加载。更换或调整音量时编辑对应的 Sneeze / Wave / Dash 资产即可。`clearingThroat.mp3` 和 `laser.mp3` 暂未接入。本轮检查包含音频文件、导入 GUID、配置引用和音量范围；实际听感需在 Unity 中确认。
 
 喷嚏、挥手时长按现有动画片段长度给出初值，仍需实际试玩调整。旧组件中的 `_declutterDelay`、`cleanDelay`、`waveDelay`、`coolDownTime` 已由配置资产取代，prefab 中相应历史记录已清理。冲刺的水平/垂直力度在 PlayerController 的 Action Settings 中配置，保留最终关水平力度为 1 的现有 override。
 
