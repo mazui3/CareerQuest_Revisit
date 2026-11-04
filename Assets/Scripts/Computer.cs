@@ -10,7 +10,7 @@ public class Computer : MonoBehaviour
     private BoxCollider2D _collider;
     private Animator _laptopAnimator;
 
-    private void Start()
+    private void Awake()
     {
         _collider = GetComponent<BoxCollider2D>();
         _laptopAnimator = GetComponent<Animator>();
@@ -20,11 +20,12 @@ public class Computer : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            if (!_collider.enabled) return;
+            _collider.enabled = false;
             // Play computer animation
             _laptopAnimator.SetTrigger("LaptopStart");
 
             OnComputerLoggedIn?.Invoke();
-            _collider.enabled = false;
         }
     }
 }

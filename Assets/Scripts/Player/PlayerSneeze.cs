@@ -1,146 +1,24 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
+using CareerQuest;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class PlayerSneeze : MonoBehaviour
+public sealed class PlayerSneeze : PlayerAction
 {
-    public float _declutterDelay = 0.5f;
-    public float coolDownTime = 1.0f;
-
-    private PlayerController _player;
-    private GameObject _nearbyClothes; // Tracks the clothes pile in range
-    private GameObject _nearbyNeighbour;
-    private bool _isActive = false;
-    private bool _canSneeze = true;
-    private bool _isSneezing = false;
-
-    public void ActivateSneeze()
+    private readonly NearbyAbilityTargets<ISneezeTarget> _targets = new NearbyAbilityTargets<ISneezeTarget>();
+    private List<ISneezeTarget> _snapshot;
+    public override AbilityId Id => AbilityId.Sneeze;
+    internal PlayerSneeze(PlayerController player, PlayerActionDefinition definition) : base(player, definition) { }
+    internal override void Begin(ActionExecution execution) => _snapshot = _targets.Snapshot();
+    internal override void ApplyEffect(ActionExecution execution)
     {
-        _isActive = true;
-    }
-
-    public void DeactivateSneeze()
-    {
-        _isActive = false;
-    }
-
-    public bool IsSneezing()
-    {
-        return _isSneezing;
-    }
-
-    public void Sneeze()
-    {
-        if (_isActive && _canSneeze)
+        foreach (var target in _snapshot)
         {
-            _isSneezing = true;
-
-            // Trigger player sneeze animation
-            _player.currentAnimator.SetTrigger("Sneeze");
-
-            // Trigger declutter animation on clothes if nearby
-            if (_nearbyClothes != null)
-            {
-                StartCoroutine(DeclutterClothes());
-            }
-
-            // Trigger blow away neighbour animation if nearby
-            if (_nearbyNeighbour != null)
-            {
-                StartCoroutine(BlowAwayNeighbour());
-            }
-
-            StartCoroutine(SneezeCooldown());
-
-            // Update action/ability count in DataTracker
-            DataTracker.GetInstance().IncrementAbility("Sneeze");
+            if (!Actions.IsCurrent(execution)) break;
+            if (NearbyAbilityTargets<ISneezeTarget>.IsAlive(target)) target.ReceiveSneeze();
         }
     }
-
-    public void OnSneeze(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            Sneeze();
-        }
-    }
-
-    private void Start()
-    {
-        _player = GetComponent<PlayerController>();
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        // Detect if a clothes pile is within range
-        if (collision.CompareTag("ClothesPile"))
-        {
-            _nearbyClothes = collision.gameObject;
-        }
-
-        if (collision.CompareTag("BlockedNeighbour"))
-        {
-            _nearbyNeighbour = collision.gameObject;
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        // Reset if the player leaves the interaction range
-        if (collision.CompareTag("ClothesPile"))
-        {
-            _nearbyClothes = null;
-        }
-
-        if (collision.CompareTag("BlockedNeighbour"))
-        {
-            _nearbyNeighbour = null;
-        }
-    }
-
-    private IEnumerator DeclutterClothes()
-    {
-        yield return new WaitForSeconds(_declutterDelay);
-
-        try
-        {
-            ClothesPile clothesPile = _nearbyClothes.GetComponent<ClothesPile>();
-            if (clothesPile != null)
-            {
-                clothesPile.Declutter();
-            }
-        }
-        catch (Exception e)
-        {
-            Debug.LogException(e);
-        }
-    }
-
-    private IEnumerator BlowAwayNeighbour()
-    {
-        yield return new WaitForSeconds(_declutterDelay);// use the same delay?
-
-        try
-        {
-            BlockedNeighbour nearbyNeighbour = _nearbyNeighbour.GetComponent<BlockedNeighbour>();
-            if (nearbyNeighbour != null)
-            {
-                nearbyNeighbour.BlowedAway();
-            }
-        }
-        catch (Exception e)
-        {
-            Debug.LogException(e);
-        }
-    }
-
-    private IEnumerator SneezeCooldown()
-    {
-        _canSneeze = false;
-        yield return new WaitForSeconds(coolDownTime);
-        _canSneeze = true;
-        _isSneezing = false;
-    }
+    internal override void End(ActionExecution execution, ActionEndReason reason) => _snapshot = null;
+    internal override void Enter(Collider2D other) => _targets.Enter(other);
+    internal override void Exit(Collider2D other) => _targets.Exit(other);
+    internal override void ClearTargets() { _targets.Clear(); _snapshot = null; }
 }

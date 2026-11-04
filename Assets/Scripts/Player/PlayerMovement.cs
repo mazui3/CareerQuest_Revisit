@@ -1,123 +1,42 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+[Serializable]
+public sealed class PlayerMovement
 {
-    [SerializeField] private float _moveSpeed = 5.0f;
-
+    [SerializeField] private float _moveSpeed = 5;
     private Vector2 _moveInput;
-    private Rigidbody2D _rb;
+    private Rigidbody2D _body;
     private PlayerController _player;
-    private PlayerInput _playerInput;
-    private PlayerDash _playerDash;
-    private PlayerSneeze _playerSneeze;
-    private PlayerWave _playerWave;
+    public bool HasMoveInput => Mathf.Abs(_moveInput.x) > 0.01f;
+    public float MoveDirection => Mathf.Sign(_moveInput.x);
+    private bool IsBusy => _player.Actions.BlocksMovement;
 
-    public void OnMove(InputAction.CallbackContext context)
+    internal void Initialize(PlayerController player)
     {
-        _moveInput = context.ReadValue<Vector2>();
+        _player = player;
+        _body = player.Body;
     }
-
-    private void Awake()
+    public void SetMoveInput(Vector2 input) => _moveInput = input;
+    public void ClearInput() => _moveInput = Vector2.zero;
+    internal void FixedTick()
     {
-        _playerInput = GetComponent<PlayerInput>();
+        if (IsBusy) return;
+        float horizontal = _player.GameplayEnabled ? _moveInput.x : 0;
+        _body.velocity = new Vector2(horizontal * _moveSpeed, _body.velocity.y);
     }
-
-    // Start is called before the first frame update
-    private void Start()
+    internal void Tick()
     {
-        _rb = GetComponent<Rigidbody2D>();
-        _player = GetComponent<PlayerController>();
-        _playerDash = GetComponent<PlayerDash>();
-        _playerSneeze = GetComponent<PlayerSneeze>();
-        _playerWave = GetComponent<PlayerWave>();
+        Animator animator = _player.Appearance.CurrentAnimator;
+        if (animator == null) return;
+        bool walking = _player.GameplayEnabled && HasMoveInput && !IsBusy;
+        animator.SetBool("IsWalking", walking);
+        if (walking) animator.SetBool("IsGoingRight", _moveInput.x > 0);
     }
-
-    // Update is called once per frame
-    private void Update()
+    internal void Reset()
     {
-        MovePlayer();
-    }
-
-    private void MovePlayer()
-    {
-        if (!_playerDash.IsDashing() && !_playerSneeze.IsSneezing() && !_playerWave.IsWaving())
-        {
-            _rb.velocity = new Vector2(_moveInput.x * _moveSpeed, _rb.velocity.y);
-
-            if (_moveInput.x > 0)
-            {
-                _player.currentAnimator.SetBool("IsWalking", true);
-                _player.currentAnimator.SetBool("IsGoingRight", true);
-                EnableDashActionWhenMoving();
-                DisableSneezeActionWhenMoving();
-                DisableWaveActionWhenMoving();
-            }
-            else if (_moveInput.x < 0)
-            {
-                _player.currentAnimator.SetBool("IsWalking", true);
-                _player.currentAnimator.SetBool("IsGoingRight", false);
-                EnableDashActionWhenMoving();
-                DisableSneezeActionWhenMoving();
-                DisableWaveActionWhenMoving();
-            }
-            else
-            {
-                _player.currentAnimator.SetBool("IsWalking", false);
-                EnableSneezeActionWhenStopped();
-                EnableWaveActionWhenStopped();
-                DisableDashActionWhenStopped();
-            }
-        }
-    }
-
-    private void EnableSneezeActionWhenStopped()
-    {
-        if (_playerInput.currentActionMap.name == "Player")
-        {
-            _playerInput.actions["Sneeze"].Enable();
-        }
-    }
-
-    private void DisableSneezeActionWhenMoving()
-    {
-        if (_playerInput.currentActionMap.name == "Player")
-        {
-            _playerInput.actions["Sneeze"].Disable();
-        }
-    }
-
-    private void EnableWaveActionWhenStopped()
-    {
-        if (_playerInput.currentActionMap.name == "Player")
-        {
-            _playerInput.actions["Wave"].Enable();
-        }
-    }
-
-    private void DisableWaveActionWhenMoving()
-    {
-        if (_playerInput.currentActionMap.name == "Player")
-        {
-            _playerInput.actions["Wave"].Disable();
-        }
-    }
-
-    private void EnableDashActionWhenMoving()
-    {
-        if (_playerInput.currentActionMap.name == "Player")
-        {
-            _playerInput.actions["Dash"].Enable();
-        }
-    }
-
-    private void DisableDashActionWhenStopped()
-    {
-        if (_playerInput.currentActionMap.name == "Player")
-        {
-            _playerInput.actions["Dash"].Disable();
-        }
+        ClearInput();
+        if (_body != null) _body.velocity = new Vector2(0, _body.velocity.y);
+        if (_player.Appearance.CurrentAnimator != null) _player.Appearance.CurrentAnimator.SetBool("IsWalking", false);
     }
 }

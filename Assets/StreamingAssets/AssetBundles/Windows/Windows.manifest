@@ -1,0 +1,13 @@
+ManifestFileVersion: 0
+CRC: 2535330417
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: uidialoguepanel_prefab
+      Dependencies: {}
+    Info_1:
+      Name: uigamehud_prefab
+      Dependencies: {}
+    Info_2:
+      Name: uimobilecontrolspanel_prefab
+      Dependencies: {}

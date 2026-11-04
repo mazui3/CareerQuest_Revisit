@@ -1,20 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
+using CareerQuest;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
+// Activated at the end of the travel Timeline. Measure actual scene time.
 public class StartNextLevel : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        DataTracker dataTracker = DataTracker.GetInstance();
-
-        // Save game data to DataTracker
-        dataTracker.lastSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        dataTracker.SetLevelTime(3, 22.0f);
-
-        // Go to next scene
-        SceneManager.LoadScene("MiniLevels");
-    }
+    private void Start() => CareerQuestArchitecture.Interface.SendCommand(new CompleteLevelCommand(Time.timeSinceLevelLoad));
 }

@@ -1,52 +1,44 @@
 using System.Collections;
 using System.Collections.Generic;
+using CareerQuest;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MiniLevelScroll : MonoBehaviour
 {
-    [SerializeField] private float translateSpeed;
-    
+    [SerializeField] private float translateSpeed = 3;
     public List<Transform> miniLevels = new List<Transform>();
+    private Vector3 _destination;
+    private bool _arrived;
+    private LevelFlowSystem Flow => CareerQuestArchitecture.Interface.GetSystem<LevelFlowSystem>();
 
-    Vector3 lastLevel;
-    Vector3 nextLevel;
-
-    Dictionary<int, int> levelToTransform = new Dictionary<int, int> // Change indexes
+    private void Start()
     {
-        { 2, 1 }, { 3, 2 }, { 4, 3 }
-    };
-
-    bool notArrived = true;
-
-    void Start()
-    {
-        int level = DataTracker.GetInstance().lastSceneIndex;
-        Debug.Log(levelToTransform[level]);
-        lastLevel = miniLevels[levelToTransform[level]-1].position;
-        nextLevel = miniLevels[levelToTransform[level]].position;
-        gameObject.transform.position = lastLevel;
-    }
-
-    void Update()
-    {
-        if (notArrived)
+        if (miniLevels.Count < 2)
         {
-            gameObject.transform.Translate(Time.deltaTime * translateSpeed * (nextLevel - lastLevel).normalized);
-            if (Vector3.Distance(nextLevel, transform.position) <= 0.2)
-            {
-                notArrived = false;
-                StartCoroutine(StartNextLevel());
-            }
+            Debug.LogWarning("Transition map needs at least two markers; continuing without icon movement.", this);
+            Arrive();
+            return;
         }
+        int segment = Mathf.Clamp(Flow.TransitionSegment, 1, miniLevels.Count - 1);
+        if (miniLevels[segment - 1] == null || miniLevels[segment] == null) { Arrive(); return; }
+        transform.position = miniLevels[segment - 1].position;
+        _destination = miniLevels[segment].position;
     }
-
-    IEnumerator StartNextLevel()
+    private void Update()
+    {
+        if (_arrived) return;
+        transform.position = Vector3.MoveTowards(transform.position, _destination, Mathf.Max(0.01f, translateSpeed) * Time.deltaTime);
+        if (Vector3.Distance(transform.position, _destination) <= 0.01f) Arrive();
+    }
+    private void Arrive()
+    {
+        if (_arrived) return;
+        _arrived = true;
+        StartCoroutine(Continue());
+    }
+    private IEnumerator Continue()
     {
         yield return new WaitForSeconds(3);
-
-        int nextSceneIndex = DataTracker.GetInstance().lastSceneIndex + 1;
-
-        SceneManager.LoadScene(nextSceneIndex);
+        Flow.ContinueTransition();
     }
 }

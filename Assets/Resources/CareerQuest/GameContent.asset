@@ -1,0 +1,193 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0524c17d991b0a308b796ea659b5d62, type: 3}
+  m_Name: GameContent
+  m_EditorClassIdentifier: 
+  UseUIKit: 1
+  StartingSeconds: 1800
+  DialoguePanelPrefab: {fileID: 1925239056856597874, guid: a68c18ab338bf174eb461a315ce1067e, type: 3}
+  HudPanelPrefab: {fileID: 6412763907873550264, guid: 9eca15bab60f37443be0089779331873, type: 3}
+  Dialogues:
+  - Id: Home.introDialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "What a beautiful Sunday morning."
+    - Speaker: "Alex"
+      Text: "I'm looking forward to a lazy, relaxing day before my big interview tomorrow."
+    - Speaker: "Alex"
+      Text: "Wait, I just heard a reminder alert on my laptop."
+    - Speaker: "Alex"
+      Text: "I better go check it out."
+    - Speaker: ""
+      Text: "Use A/D or Left/Right arrow keys to move Alex."
+  - Id: Home.sneezeTriggerDialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "This shelf is really dusty. Ah... ah... ah... choo!"
+  - Id: Home.sneezeTutorialDialog
+    Lines:
+    - Speaker: ""
+      Text: "New skill acquired: Super Sneeze"
+    - Speaker: ""
+      Text: "You can use Super Sneeze by pressing S."
+  - Id: Home.computerDialog
+    Lines:
+    - Speaker: "Computer"
+      Text: "Appointment Alert - You have an interview in 30 minutes."
+    - Speaker: "Alex"
+      Text: "Wait, what?!? Today is Monday!"
+    - Speaker: "Alex"
+      Text: "I better hurry if I want to get to my interview on time."
+    - Speaker: "Alex"
+      Text: "I need to quickly find my tie, lucky socks and résumé."
+    - Speaker: "Alex"
+      Text: "They have to be around here somewhere."
+  - Id: Home.missingItemsDialog
+    Lines:
+    - Speaker: ""
+      Text: "Does Alex have everything he needs for the interview?"
+    - Speaker: ""
+      Text: "You may continue without these items..."
+    - Speaker: ""
+      Text: "But there may be consequences."
+    - Speaker: ""
+      Text: "Choose wisely."
+  - Id: Hallway.introDialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "I have to get to the elevator down the hall as quickly as I can."
+  - Id: Hallway.waveTutorialDialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "This is my neighbour Ben."
+    - Speaker: "Alex"
+      Text: "I should say a quick hello to him."
+    - Speaker: "Alex"
+      Text: "Otherwise, I'll never hear the end of it."
+    - Speaker: ""
+      Text: "New skill acquired: Dynamic Wave"
+    - Speaker: ""
+      Text: "You can use Dynamic Wave by pressing key W."
+  - Id: Hallway.neighbour1Dialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "Good morning, Ben!"
+    - Speaker: "Ben"
+      Text: "Oh, good morning, Alex!"
+    - Speaker: "Ben"
+      Text: "Where are you off to today?"
+    - Speaker: "Alex"
+      Text: "I'm actually running late for my job interview."
+    - Speaker: "Ben"
+      Text: "Well then, you better be on your way. Best of luck!"
+  - Id: Hallway.neighbour2Dialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "Good morning, Carol!"
+    - Speaker: "Alex"
+      Text: "Working out in the hallway again?"
+    - Speaker: "Carol"
+      Text: "You know it. I'm hoping more people like you are going to join me."
+    - Speaker: "Carol"
+      Text: "Come on, Alex. What do you say?"
+    - Speaker: "Alex"
+      Text: "I'll think about it. I really have to run right now as I'm late for my interview."
+    - Speaker: "Carol"
+      Text: "Good luck. Until next time."
+  - Id: Hallway.neighbour3Dialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "Good morning, Daniel!"
+    - Speaker: "Daniel"
+      Text: "..."
+    - Speaker: "Alex"
+      Text: "GOOD MORNING, DANIEL!"
+    - Speaker: "Daniel"
+      Text: "..."
+    - Speaker: "Alex"
+      Text: "He doesn't seem to hear me... or he is ignoring me."
+    - Speaker: "Alex"
+      Text: "Hmmm..."
+  - Id: Hallway.elevatorDialog
+    Lines:
+    - Speaker: "Alex"
+      Text: "Oh crap! The elevator is not working again."
+    - Speaker: "Alex"
+      Text: "I wonder if there is something I can do to fix it."
+  - Id: Interview.introDialog
+    Lines:
+    - Speaker: "Hiring Manager"
+      Text: "Hi Alex! It's nice to meet you."
+    - Speaker: "Alex"
+      Text: "It is very nice to meet you too."
+    - Speaker: "Hiring Manager"
+      Text: "Follow me this way and we'll get started."
+  - Id: Interview.interviewDialog
+    Lines:
+    - Speaker: "Hiring Manager"
+      Text: "Alex, today I would like you to showcase your creativity and skills."
+    - Speaker: "Hiring Manager"
+      Text: "I would like you to clean all the whiteboards in this room using any skills necessary."
+    - Speaker: "Hiring Manager"
+      Text: "I may throw in some obstacles along the way just to make things interesting."
+    - Speaker: "Alex"
+      Text: "Sounds good. I'm ready."
+    - Speaker: "Hiring Manager"
+      Text: "Great! You may begin."
+  - Id: Interview.hitByChairIntroDialog
+    Lines:
+    - Speaker: ""
+      Text: "When you are hit with an office chair, you will lose the ability to use any special skills for 2 seconds."
+    - Speaker: ""
+      Text: "To avoid the chairs, try using Power Dash by pressing SPACE while moving left or right."
+  - Id: Interview.interviewClosingDialog
+    Lines:
+    - Speaker: "Hiring Manager"
+      Text: "Congratulations, Alex! You have completed the interview."
+    - Speaker: "Hiring Manager"
+      Text: "Thank you for coming in today! We will be in touch with you shortly."
+  Levels:
+  - Id: 0
+    Scene: Opening
+    Next: 1
+    UseTransition: 0
+    Stage: 0
+  - Id: 1
+    Scene: Level1
+    Next: 2
+    UseTransition: 0
+    Stage: 1
+  - Id: 2
+    Scene: Level2
+    Next: 3
+    UseTransition: 1
+    Stage: 2
+  - Id: 3
+    Scene: Level3Cutscene
+    Next: 4
+    UseTransition: 1
+    Stage: 3
+  - Id: 4
+    Scene: LevelFinal
+    Next: 5
+    UseTransition: 0
+    Stage: 4
+  - Id: 5
+    Scene: FinalCutscene
+    Next: 0
+    UseTransition: 0
+    Stage: 0
+  - Id: 6
+    Scene: MiniLevels
+    Next: 1
+    UseTransition: 0
+    Stage: 0

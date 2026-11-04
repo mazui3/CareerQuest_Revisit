@@ -1,0 +1,6 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="CareerQuest.GameSaveData" preserve="all" />
+    <type fullname="CareerQuest.LevelRecord" preserve="all" />
+  </assembly>
+</linker>

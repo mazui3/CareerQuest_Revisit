@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
+using CareerQuest;
 using UnityEngine;
 using TMPro;
 
@@ -8,57 +8,43 @@ public class ResumeCheck : MonoBehaviour
     [SerializeField] private GameObject _resume;
     [SerializeField] private GameObject _fly;
     [SerializeField] private GameObject _gameOptions;
- 
     [SerializeField] private GameObject _normal;
     [SerializeField] private GameObject _tie;
     [SerializeField] private GameObject _socks;
     [SerializeField] private GameObject _tieAndSocks;
-
     [SerializeField] private TMP_Text _timeText;
     [SerializeField] private TMP_Text _sneezeText;
     [SerializeField] private TMP_Text _helloText;
     [SerializeField] private TMP_Text _dashText;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
+        var game = CareerQuestArchitecture.Interface;
+        var session = game.GetModel<GameSessionModel>();
+        var progress = game.GetModel<LevelProgressModel>();
         _gameOptions.SetActive(false);
-
-        DataTracker data = DataTracker.GetInstance();
-
-        //data.SetLevelTime(1, 100);
-        //data.HasResume = true;
-        //data.IncrementAbility("Sneeze");
-        //data.IncrementAbility("Sneeze");
-        //data.IncrementAbility("Sneeze");
-        //data.IncrementAbility("Wave");
-        //data.IncrementAbility("Dash");
-
-        if (data.HasResume)
+        bool resume = session.HasItem(ItemId.Resume);
+        _resume.SetActive(resume);
+        _fly.SetActive(!resume);
+        bool tie = session.HasItem(ItemId.Tie), socks = session.HasItem(ItemId.Socks);
+        SetVisible(_normal, !tie && !socks);
+        SetVisible(_tie, tie && !socks);
+        SetVisible(_socks, socks && !tie);
+        SetVisible(_tieAndSocks, tie && socks);
+        if (resume)
         {
-            _resume.SetActive(true);
-            _fly.SetActive(false);
-
-            int minutes = Mathf.FloorToInt(data.GetTotalTime() / 60);
-            int seconds = Mathf.FloorToInt(data.GetTotalTime() % 60);
-            _timeText.text = "Time taken: " + $"{minutes:00}:{seconds:00}";
-
-            _sneezeText.text = "Super Sneeze: " + data.GetAbilityTotal("Sneeze");
-            _helloText.text = "Dynamic Wave: " + data.GetAbilityTotal("Wave");
-            _dashText.text = "Power Dash: " + data.GetAbilityTotal("Dash");
+            int seconds = Mathf.CeilToInt(progress.TotalTime);
+            _timeText.text = $"Time taken: {seconds / 60:00}:{seconds % 60:00}";
+            _sneezeText.text = "Super Sneeze: " + session.GetUses(AbilityId.Sneeze);
+            _helloText.text = "Dynamic Wave: " + session.GetUses(AbilityId.Wave);
+            _dashText.text = "Power Dash: " + session.GetUses(AbilityId.Dash);
         }
-        else
-        {
-            _resume.SetActive(false);
-            _fly.SetActive(true);
-        }
-
         StartCoroutine(DisplayGameOptions());
     }
-
+    private static void SetVisible(GameObject target, bool visible) { if (target != null) target.SetActive(visible); }
     private IEnumerator DisplayGameOptions()
     {
-        yield return new WaitForSeconds(8.0f);
+        yield return new WaitForSeconds(8);
         _gameOptions.SetActive(true);
     }
 }

@@ -31,7 +31,7 @@ public class HiringManager : MonoBehaviour
         _animator.SetBool("IsGoingRight", false);
     }
 
-    private void Start()
+    private void Awake()
     {
         _animator = GetComponent<Animator>();
         _target = transform;

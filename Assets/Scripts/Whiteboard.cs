@@ -1,9 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using CareerQuest;
 
-public class Whiteboard : MonoBehaviour
+public class Whiteboard : MonoBehaviour, IWaveTarget
 {
     public UnityEvent OnWhiteboardCleaned;
 
@@ -14,12 +13,12 @@ public class Whiteboard : MonoBehaviour
 
     public void CleanWhiteboard()
     {
-        if (_currentStage < 3)
+        if (cleanStages != null && _currentStage < cleanStages.Length - 1)
         {
             _currentStage++;
             _sr.sprite = cleanStages[_currentStage];
 
-            if (_currentStage == 3)
+            if (_currentStage == cleanStages.Length - 1)
             {
                 // Whiteboard is clean
                 OnWhiteboardCleaned?.Invoke();
@@ -27,7 +26,9 @@ public class Whiteboard : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void ReceiveWave() => CleanWhiteboard();
+
+    private void Awake()
     {
         _sr = GetComponent<SpriteRenderer>();
     }

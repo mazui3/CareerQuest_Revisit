@@ -14,13 +14,14 @@ public class Door : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (!_collider.enabled) return;
         _doorClose.SetActive(false);
         _doorOpen.SetActive(true);
         _collider.enabled = false;
         OnInteracted?.Invoke();
     }
 
-    private void Start()
+    private void Awake()
     {
         _collider = GetComponent<BoxCollider2D>();
     }
