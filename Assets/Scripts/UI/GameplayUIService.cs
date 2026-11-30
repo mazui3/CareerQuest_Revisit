@@ -56,6 +56,13 @@ namespace CareerQuest.UI
             return dialogue.IsActive;
         }
 
+        public void SetMission(string text)
+        {
+            if (_view == null) return;
+            _view.Mission = text ?? string.Empty;
+            _view.Refresh();
+        }
+
         public void ShowInteractionPrompt(string text)
         {
             if (_view == null) return;

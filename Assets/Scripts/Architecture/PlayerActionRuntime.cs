@@ -110,7 +110,7 @@ namespace CareerQuest
             return true;
         }
 
-        public void Tick(float now)
+        public void Tick(float now, bool allowCompletion = true)
         {
             var execution = Current;
             if (execution == null) return;
@@ -120,7 +120,7 @@ namespace CareerQuest
                 execution.EffectApplied = true;
                 Effect?.Invoke(execution);
             }
-            if (ReferenceEquals(Current, execution) && elapsed >= execution.Definition.Duration)
+            if (allowCompletion && ReferenceEquals(Current, execution) && elapsed >= execution.Definition.Duration)
                 End(execution, ActionEndReason.Completed);
         }
 

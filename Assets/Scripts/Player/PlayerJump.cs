@@ -16,7 +16,7 @@ public class PlayerJump : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed && _isGrounded &&
+        if (context.performed && !_player.Movement.UsesWalkableArea && _isGrounded &&
             _player.GameplayEnabled && !_player.Actions.BlocksJump)
         {
             _rb.AddForce(Vector2.up * _jumpPower, ForceMode2D.Impulse);

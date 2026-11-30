@@ -5,10 +5,12 @@ using UnityEngine;
 public class Level1Manager : MonoBehaviour
 {
     [SerializeField] private PlayerController _player;
+    [SerializeField] private Collider2D _walkableArea;
 
     private static GameplayUIService UI => CareerQuestArchitecture.Interface.GetUtility<GameplayUIService>();
     private void Start()
     {
+        _player.Movement.SetWalkableArea(_walkableArea);
         UI.OpenFor(_player);
         PlayDialogue("Home.introDialog");
     }
@@ -18,7 +20,11 @@ public class Level1Manager : MonoBehaviour
         _player.Actions.TryPerform(AbilityId.Sneeze, true);
         PlayDialogue("Home.sneezeTutorialDialog", StartTimer);
     });
-    public void StartComputerDialog() => PlayDialogue("Home.computerDialog", StartTimer);
+    public void StartComputerDialog() => PlayDialogue("Home.computerDialog", () =>
+    {
+        UI.SetMission("Get ready to leave.");
+        StartTimer();
+    });
     public void CheckForMissingItems()
     {
         if (!_player.HasTie || !_player.HasSocks || !_player.HasResume)

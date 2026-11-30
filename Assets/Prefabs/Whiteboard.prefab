@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8319065041149379525}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -10.07, y: -0.96, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 1
@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 506a560b815b9644983f19a687476679, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f5bec2832f337b04a9f8073d080e40d4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -122,7 +122,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 9.28, y: 9.98}
+    oldSize: {x: 10, y: 9.89}
     newSize: {x: 9.28, y: 9.98}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -145,7 +145,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnWhiteboardCleaned:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: LevelFinalManager, Assembly-CSharp
+        m_MethodName: UpdateWhiteboardTask
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   cleanStages:
   - {fileID: 21300000, guid: 506a560b815b9644983f19a687476679, type: 3}
   - {fileID: 21300000, guid: 5ae3be77804ded14fa343a60969edf2a, type: 3}

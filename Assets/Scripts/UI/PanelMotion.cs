@@ -8,6 +8,7 @@ namespace CareerQuest.UI
         private readonly GameObject _content;
         private CanvasGroup _group;
         private readonly Vector3 _scale;
+        private readonly Vector3 _position;
         private Sequence _sequence;
         private bool _visible;
         private bool _initialized;
@@ -16,6 +17,7 @@ namespace CareerQuest.UI
             if (content == null) throw new System.ArgumentNullException(nameof(content));
             _content = content;
             _scale = content.transform.localScale;
+            _position = content.transform.localPosition;
             EnsureGroup();
         }
         public void SetVisible(bool visible)
@@ -33,9 +35,11 @@ namespace CareerQuest.UI
                 _content.SetActive(true);
                 _group.alpha = 0;
                 _content.transform.localScale = _scale * 0.96f;
+                _content.transform.localPosition = _position + Vector3.down * 64f;
                 _sequence = DOTween.Sequence().SetUpdate(true)
                     .Append(_group.DOFade(1, 0.18f))
-                    .Join(_content.transform.DOScale(_scale, 0.22f).SetEase(Ease.OutCubic));
+                    .Join(_content.transform.DOScale(_scale, 0.22f).SetEase(Ease.OutCubic))
+                    .Join(_content.transform.DOLocalMove(_position, 0.3f).SetEase(Ease.OutCubic));
             }
             else
                 _sequence = DOTween.Sequence().SetUpdate(true).Append(_group.DOFade(0, 0.12f))
@@ -60,6 +64,7 @@ namespace CareerQuest.UI
             _sequence = null;
             if (_content == null) return;
             _content.transform.localScale = _scale;
+            _content.transform.localPosition = _position;
             // Teardown must not recreate a component that has already been destroyed.
             if (_group != null) _group.alpha = 1;
             _initialized = false;

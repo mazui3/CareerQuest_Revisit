@@ -5,7 +5,7 @@ using QFramework;
 
 namespace QFramework.Example
 {
-	// Generate Id:2caf42ef-dbde-4694-a66b-d171efd6f028
+	// Generate Id:a1c36af1-02ae-486a-8e23-c4bffafe7bbb
 	public partial class UIDialoguePanel
 	{
 		public const string Name = "UIDialoguePanel";
@@ -13,14 +13,14 @@ namespace QFramework.Example
 		[SerializeField]
 		public TMPro.TextMeshProUGUI DialogText;
 		[SerializeField]
-		public TMPro.TextMeshProUGUI DialogName;
+		public TMPro.TextMeshProUGUI NameText;
 		
 		private UIDialoguePanelData mPrivateData = null;
 		
 		protected override void ClearUIComponents()
 		{
 			DialogText = null;
-			DialogName = null;
+			NameText = null;
 			
 			mData = null;
 		}

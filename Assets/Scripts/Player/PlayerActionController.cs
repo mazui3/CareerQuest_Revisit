@@ -10,6 +10,7 @@ public sealed class PlayerActionSettings
     public PlayerActionDefinition Sneeze;
     public PlayerActionDefinition Wave;
     public PlayerActionDefinition Dash;
+    public PlayerActionDefinition Bow;
     public float HorizontalDashForce = 10;
     public float VerticalDashForce = 10;
 }
@@ -26,12 +27,29 @@ public sealed class PlayerActionController
     public AbilityId? CurrentAction => _runtime.Current?.Id;
     public bool BlocksMovement => _runtime.BlocksMovement;
     public bool BlocksJump => _runtime.BlocksJump;
+    public bool IsBowing
+    {
+        get
+        {
+            // Cover input acceptance before the Animator updates, and the full
+            // visible bow/held pose even if action timing or playback speed changes.
+            if (IsPerforming(AbilityId.Bow)) return true;
+            var animator = _player.Appearance.CurrentAnimator;
+            if (animator == null || !animator.isActiveAndEnabled) return false;
+            if (IsBowState(animator.GetCurrentAnimatorStateInfo(0))) return true;
+            return animator.IsInTransition(0) && IsBowState(animator.GetNextAnimatorStateInfo(0));
+        }
+    }
+
+    private static bool IsBowState(AnimatorStateInfo state) =>
+        state.IsName("Player_Bowing") || state.IsName("Player_BowingIdle");
 
     internal PlayerActionController(PlayerController player, PlayerActionSettings settings)
     {
         _player = player;
         Register(new PlayerSneeze(player, settings.Sneeze));
         Register(new PlayerWave(player, settings.Wave));
+        Register(new PlayerBow(player, settings.Bow));
         Register(new PlayerDash(player, settings.Dash, settings.HorizontalDashForce, settings.VerticalDashForce));
         _runtime.Started += OnStarted;
         _runtime.Effect += OnEffect;
@@ -53,10 +71,12 @@ public sealed class PlayerActionController
 
     public bool CanPerform(AbilityId id, bool ignoreMovementRestriction = false) =>
         _player != null && _player.isActiveAndEnabled && _actions.ContainsKey(id) &&
-        _runtime.CanPerform(id, Context(id), Time.time, ignoreMovementRestriction);
+        _runtime.CanPerform(id, Context(id), Time.time, ignoreMovementRestriction ||
+            (id == AbilityId.Dash && _player.Movement.UsesWalkableArea));
 
     public bool TryPerform(AbilityId id, bool ignoreMovementRestriction = false) =>
-        CanPerform(id, ignoreMovementRestriction) && _runtime.TryPerform(id, Context(id), Time.time, ignoreMovementRestriction);
+        CanPerform(id, ignoreMovementRestriction) && _runtime.TryPerform(id, Context(id), Time.time,
+            ignoreMovementRestriction || (id == AbilityId.Dash && _player.Movement.UsesWalkableArea));
 
     public bool IsPerforming(AbilityId id) => CurrentAction == id;
     internal bool IsCurrent(ActionExecution execution) => ReferenceEquals(_runtime.Current, execution);
@@ -77,7 +97,7 @@ public sealed class PlayerActionController
     {
         // Input/dialogue locks prevent new actions; accepted tutorial effects still finish.
         SynchronizeAnimation();
-        _runtime.Tick(Time.time);
+        _runtime.Tick(Time.time, !_player.Movement.IsDashFlying);
     }
 
     private void OnStarted(ActionExecution execution)

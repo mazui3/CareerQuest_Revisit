@@ -25,7 +25,7 @@ namespace CareerQuest
 
     public sealed class LevelFlowSystem : AbstractSystem
     {
-        public const float DefaultStartingSeconds = 1800f;
+        public const float DefaultStartingSeconds = 900f;
         private readonly Dictionary<LevelId, LevelRoute> _routes = new Dictionary<LevelId, LevelRoute>();
         private LevelId _pending = LevelId.Home;
         public float StartingSeconds { get; private set; } = DefaultStartingSeconds;
@@ -127,8 +127,8 @@ namespace CareerQuest
         {
             new LevelRoute { Id = LevelId.Opening, Scene = "Opening", Next = LevelId.Home },
             new LevelRoute { Id = LevelId.Home, Scene = "Level1", Next = LevelId.Hallway, Stage = 1 },
-            new LevelRoute { Id = LevelId.Hallway, Scene = "Level2", Next = LevelId.Travel, Stage = 2, UseTransition = true },
-            new LevelRoute { Id = LevelId.Travel, Scene = "Level3Cutscene", Next = LevelId.Interview, Stage = 3, UseTransition = true },
+            new LevelRoute { Id = LevelId.Hallway, Scene = "Level2", Next = LevelId.Travel, Stage = 2 },
+            new LevelRoute { Id = LevelId.Travel, Scene = "Level3", Next = LevelId.Interview, Stage = 3 },
             new LevelRoute { Id = LevelId.Interview, Scene = "LevelFinal", Next = LevelId.Results, Stage = 4 },
             new LevelRoute { Id = LevelId.Results, Scene = "FinalCutscene", Next = LevelId.Opening },
             new LevelRoute { Id = LevelId.Transition, Scene = "MiniLevels", Next = LevelId.Home }

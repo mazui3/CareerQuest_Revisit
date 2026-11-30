@@ -93,6 +93,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -121,9 +134,9 @@ TextureImporter:
       name: Asset_Icon_1
       rect:
         serializedVersion: 2
-        x: 503
+        x: 502
         y: 0
-        width: 412
+        width: 413
         height: 419
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -142,7 +155,7 @@ TextureImporter:
       name: Asset_Icon_2
       rect:
         serializedVersion: 2
-        x: 1395
+        x: 1396
         y: 0
         width: 412
         height: 419
@@ -163,9 +176,9 @@ TextureImporter:
       name: Asset_Icon_3
       rect:
         serializedVersion: 2
-        x: 1871
+        x: 1872
         y: 0
-        width: 413
+        width: 411
         height: 419
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -184,9 +197,9 @@ TextureImporter:
       name: Asset_Icon_4
       rect:
         serializedVersion: 2
-        x: 2362
+        x: 2363
         y: 0
-        width: 412
+        width: 411
         height: 419
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -226,9 +239,9 @@ TextureImporter:
       name: Asset_Icon_6
       rect:
         serializedVersion: 2
-        x: 3327
+        x: 3328
         y: 0
-        width: 410
+        width: 411
         height: 419
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -239,6 +252,48 @@ TextureImporter:
       bones: []
       spriteID: 8b207a3fe6beea44fabb25921b208afe
       internalID: -789050132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Asset_Icon_7
+      rect:
+        serializedVersion: 2
+        x: 3796
+        y: 0
+        width: 410
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a34960e97c03c6d44b89a498f5499b6c
+      internalID: -2115428066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Asset_Icon_8
+      rect:
+        serializedVersion: 2
+        x: 3796
+        y: 0
+        width: 410
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 542c50b14ac8447fa06e993cf0bf5a77
+      internalID: 1800000008
       vertices: []
       indices: 
       edges: []
@@ -261,6 +316,8 @@ TextureImporter:
       Asset_Icon_4: -1926229816
       Asset_Icon_5: 1843871991
       Asset_Icon_6: -789050132
+      Asset_Icon_7: -2115428066
+      Asset_Icon_8: 1800000008
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

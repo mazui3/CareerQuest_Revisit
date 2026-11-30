@@ -11,6 +11,7 @@ public class BlockedNeighbour : MonoBehaviour, IWaveTarget, ISneezeTarget
 
     [SerializeField] string[] _smallTalk;
     [SerializeField] bool chatAndLeave;
+    [SerializeField] private bool _canBeBlownAway;
 
     private Animator _neighbourAnimator;
     private SpriteRenderer _sr;
@@ -40,6 +41,8 @@ public class BlockedNeighbour : MonoBehaviour, IWaveTarget, ISneezeTarget
     }
 
     public void BlowedAway() {
+        if (!_canBeBlownAway) return;
+
         _neighbourAnimator.SetTrigger("BlowAway");
         _fade?.Kill();
         _fade = _sr.DOFade(0, 1).SetDelay(0.75f).OnComplete(() => gameObject.SetActive(false));

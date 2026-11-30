@@ -94,7 +94,7 @@ internal static partial class Regression
             Check(rejected && Near(flow.StartingSeconds, 0), "invalid starting budget is rejected without changing the previous configuration");
         }
         flow.Configure(routes, 400);
-        foreach (string directScene in new[] { "Level2", "Level3Cutscene", "LevelFinal" })
+        foreach (string directScene in new[] { "Level2", "Level3", "LevelFinal" })
         {
             progress.ResetRun(0);
             scenes.Enter(directScene, flow);

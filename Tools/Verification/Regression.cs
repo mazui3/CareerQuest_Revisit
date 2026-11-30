@@ -15,8 +15,27 @@ internal static partial class Regression
     {
         try
         {
+            SecurityLaserRegression.Run();
+            ManagerImpressionRegression.Run();
             IArchitecture game = CareerQuestArchitecture.Interface;
             var session = game.GetModel<GameSessionModel>();
+            // Every declared skill must support fresh state, unlocks, statistics and reset.
+            session.ResetRun();
+            foreach (AbilityId ability in Enum.GetValues(typeof(AbilityId)))
+            {
+                Check(!session.IsUnlocked(ability) && session.GetUses(ability) == 0, "fresh skill state: " + ability);
+                session.Unlock(ability);
+                session.RecordUse(ability);
+                Check(session.IsUnlocked(ability) && session.GetUses(ability) == 1, "unlock and record skill: " + ability);
+            }
+            session.ResetStatistics();
+            foreach (AbilityId ability in Enum.GetValues(typeof(AbilityId)))
+                Check(session.IsUnlocked(ability) && session.GetUses(ability) == 0, "reset skill statistics: " + ability);
+            session.ResetRun();
+            foreach (AbilityId ability in Enum.GetValues(typeof(AbilityId)))
+                Check(!session.IsUnlocked(ability) && session.GetUses(ability) == 0, "reset skill state: " + ability);
+            Console.WriteLine("PASS: session state covers every ability, including Bow.");
+
             var progress = game.GetModel<LevelProgressModel>();
             var timer = game.GetSystem<LevelTimerSystem>();
             var dialogue = game.GetSystem<DialogueSystem>();
@@ -31,7 +50,7 @@ internal static partial class Regression
             Check(session.GetUses(AbilityId.Sneeze) == 0 && Near(progress.TotalTime, 0), "statistics reset clears counters");
             game.GetSystem<LevelFlowSystem>().EnterScene("Level1");
             Check(!session.HasItem(ItemId.Tie) && !session.IsUnlocked(AbilityId.Sneeze), "new game resets inventory and unlocks");
-            Check(!progress.HasCompletedLevel && Near(timer.RemainingSeconds, 1800), "new game resets progress and timer");
+            Check(!progress.HasCompletedLevel && Near(timer.RemainingSeconds, 900), "new game resets progress and timer");
 
             timer.BeginLevel(100);
             timer.Play(); timer.Tick(2.5f); timer.Pause(); timer.Tick(10);
@@ -39,7 +58,7 @@ internal static partial class Regression
             timer.BeginLevel(97.5f); timer.Play(); timer.Tick(1);
             Check(Near(timer.ElapsedSeconds, 1) && Near(timer.RemainingSeconds, 96.5f), "next level measures only its own elapsed time");
             progress.RecordLevelTime(1, timer.ElapsedSeconds);
-            timer.BeginScene(1800);
+            timer.BeginScene(900);
             Check(Near(timer.RemainingSeconds, 96.5f) && Near(timer.ElapsedSeconds, 0), "scene timer initialization preserves the previous level's remaining time");
             timer.Play();
             timer.Tick(1000);

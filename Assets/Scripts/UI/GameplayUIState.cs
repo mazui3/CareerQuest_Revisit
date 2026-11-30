@@ -10,6 +10,7 @@ namespace CareerQuest.UI
         public PlayerController Player;
         public PlayerInteract Interaction;
         public string Prompt = string.Empty;
+        public string Mission = string.Empty;
         public void Refresh() => Changed?.Invoke();
     }
 

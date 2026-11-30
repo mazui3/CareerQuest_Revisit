@@ -13,148 +13,179 @@ MonoBehaviour:
   m_Name: GameContent
   m_EditorClassIdentifier: 
   UseUIKit: 1
-  StartingSeconds: 1800
+  StartingSeconds: 900
   DialoguePanelPrefab: {fileID: 1925239056856597874, guid: a68c18ab338bf174eb461a315ce1067e, type: 3}
   HudPanelPrefab: {fileID: 6412763907873550264, guid: 9eca15bab60f37443be0089779331873, type: 3}
   Dialogues:
   - Id: Home.introDialog
     Lines:
-    - Speaker: "Alex"
-      Text: "What a beautiful Sunday morning."
-    - Speaker: "Alex"
-      Text: "I'm looking forward to a lazy, relaxing day before my big interview tomorrow."
-    - Speaker: "Alex"
-      Text: "Wait, I just heard a reminder alert on my laptop."
-    - Speaker: "Alex"
-      Text: "I better go check it out."
-    - Speaker: ""
-      Text: "Use A/D or Left/Right arrow keys to move Alex."
+    - Speaker: Alex
+      Text: What a beautiful Sunday morning.
+    - Speaker: Alex
+      Text: I'm looking forward to a lazy, relaxing day before my big interview tomorrow.
+    - Speaker: Alex
+      Text: Wait, I just heard a reminder alert on my laptop.
+    - Speaker: Alex
+      Text: I better go check it out.
+    - Speaker: 
+      Text: Use WASD or arrow key to move Alex.
   - Id: Home.sneezeTriggerDialog
     Lines:
-    - Speaker: "Alex"
-      Text: "This shelf is really dusty. Ah... ah... ah... choo!"
+    - Speaker: Alex
+      Text: The pollen is really dusty. Ah... ah... ah... choo!
   - Id: Home.sneezeTutorialDialog
     Lines:
-    - Speaker: ""
-      Text: "New skill acquired: Super Sneeze"
-    - Speaker: ""
-      Text: "You can use Super Sneeze by pressing S."
+    - Speaker: 
+      Text: 'New skill acquired: Super Sneeze'
+    - Speaker: 
+      Text: You can use Super Sneeze by pressing F.
   - Id: Home.computerDialog
     Lines:
-    - Speaker: "Computer"
-      Text: "Appointment Alert - You have an interview in 30 minutes."
-    - Speaker: "Alex"
-      Text: "Wait, what?!? Today is Monday!"
-    - Speaker: "Alex"
-      Text: "I better hurry if I want to get to my interview on time."
-    - Speaker: "Alex"
-      Text: "I need to quickly find my tie, lucky socks and résumé."
-    - Speaker: "Alex"
-      Text: "They have to be around here somewhere."
+    - Speaker: Computer
+      Text: Appointment Alert - You have an interview in 15 minutes.
+    - Speaker: Alex
+      Text: Wait, what?!? Today is Monday!
+    - Speaker: Alex
+      Text: I better hurry if I want to get to my interview on time.
+    - Speaker: Alex
+      Text: I need to quickly find my tie, lucky socks and resume.
+    - Speaker: Alex
+      Text: They have to be around here somewhere.
   - Id: Home.missingItemsDialog
     Lines:
-    - Speaker: ""
-      Text: "Does Alex have everything he needs for the interview?"
-    - Speaker: ""
-      Text: "You may continue without these items..."
-    - Speaker: ""
-      Text: "But there may be consequences."
-    - Speaker: ""
-      Text: "Choose wisely."
+    - Speaker: 
+      Text: Does Alex have everything he needs for the interview?
   - Id: Hallway.introDialog
     Lines:
-    - Speaker: "Alex"
-      Text: "I have to get to the elevator down the hall as quickly as I can."
+    - Speaker: Alex
+      Text: I have to get to the elevator down the hall as quickly as I can.
   - Id: Hallway.waveTutorialDialog
     Lines:
-    - Speaker: "Alex"
-      Text: "This is my neighbour Ben."
-    - Speaker: "Alex"
-      Text: "I should say a quick hello to him."
-    - Speaker: "Alex"
-      Text: "Otherwise, I'll never hear the end of it."
-    - Speaker: ""
-      Text: "New skill acquired: Dynamic Wave"
-    - Speaker: ""
-      Text: "You can use Dynamic Wave by pressing key W."
+    - Speaker: Alex
+      Text: This is my neighbour Carol.
+    - Speaker: Alex
+      Text: I should say a quick hello to her.
+    - Speaker: 
+      Text: 'New skill acquired: Dynamic Wave'
+    - Speaker: 
+      Text: You can use Dynamic Wave by pressing Q.
   - Id: Hallway.neighbour1Dialog
     Lines:
-    - Speaker: "Alex"
-      Text: "Good morning, Ben!"
-    - Speaker: "Ben"
-      Text: "Oh, good morning, Alex!"
-    - Speaker: "Ben"
-      Text: "Where are you off to today?"
-    - Speaker: "Alex"
-      Text: "I'm actually running late for my job interview."
-    - Speaker: "Ben"
-      Text: "Well then, you better be on your way. Best of luck!"
+    - Speaker: Alex
+      Text: Good morning, Ben!
+    - Speaker: Ben
+      Text: Oh, good morning, Alex!
+    - Speaker: Ben
+      Text: Where are you off to today?
+    - Speaker: Alex
+      Text: I'm actually running late for my job interview.
+    - Speaker: Ben
+      Text: Well then, you better be on your way. Best of luck!
   - Id: Hallway.neighbour2Dialog
     Lines:
-    - Speaker: "Alex"
-      Text: "Good morning, Carol!"
-    - Speaker: "Alex"
-      Text: "Working out in the hallway again?"
-    - Speaker: "Carol"
-      Text: "You know it. I'm hoping more people like you are going to join me."
-    - Speaker: "Carol"
-      Text: "Come on, Alex. What do you say?"
-    - Speaker: "Alex"
-      Text: "I'll think about it. I really have to run right now as I'm late for my interview."
-    - Speaker: "Carol"
-      Text: "Good luck. Until next time."
+    - Speaker: Alex
+      Text: Good morning, Carol!
+    - Speaker: Alex
+      Text: Working out in the hallway again?
+    - Speaker: Carol
+      Text: You know it. I'm hoping more people like you are going to join me.
+    - Speaker: Carol
+      Text: Come on, Alex. What do you say?
+    - Speaker: Alex
+      Text: I'll think about it. I really have to run right now as I'm late for my
+        interview.
+    - Speaker: Carol
+      Text: Good luck. Until next time.
   - Id: Hallway.neighbour3Dialog
     Lines:
-    - Speaker: "Alex"
-      Text: "Good morning, Daniel!"
-    - Speaker: "Daniel"
-      Text: "..."
-    - Speaker: "Alex"
-      Text: "GOOD MORNING, DANIEL!"
-    - Speaker: "Daniel"
-      Text: "..."
-    - Speaker: "Alex"
-      Text: "He doesn't seem to hear me... or he is ignoring me."
-    - Speaker: "Alex"
-      Text: "Hmmm..."
+    - Speaker: Alex
+      Text: Good morning, Daniel!
+    - Speaker: Daniel
+      Text: ...
+    - Speaker: Alex
+      Text: GOOD MORNING, DANIEL!
+    - Speaker: Daniel
+      Text: ...
+    - Speaker: Alex
+      Text: He doesn't seem to hear me... is he having a hard time of hearing again?
+    - Speaker: Alex
+      Text: Hmmm...
   - Id: Hallway.elevatorDialog
     Lines:
-    - Speaker: "Alex"
-      Text: "Oh crap! The elevator is not working again."
-    - Speaker: "Alex"
-      Text: "I wonder if there is something I can do to fix it."
+    - Speaker: Alex
+      Text: Oh crap! The elevator is not working again.
+    - Speaker: Alex
+      Text: I wonder if there is something I can do to fix it.
+  - Id: Company.introDialog
+    Lines:
+    - Speaker: Alex
+      Text: Wow! So this is the company I'm interviewing with. So fancy!
+    - Speaker: Alex
+      Text: I'd better make a good impression. Where's the boss?
   - Id: Interview.introDialog
     Lines:
-    - Speaker: "Hiring Manager"
-      Text: "Hi Alex! It's nice to meet you."
-    - Speaker: "Alex"
-      Text: "It is very nice to meet you too."
-    - Speaker: "Hiring Manager"
-      Text: "Follow me this way and we'll get started."
+    - Speaker: Hiring Manager
+      Text: Hi Alex! It's nice to meet you.
+    - Speaker: Hiring Manager
+      Text: Follow me this way and we'll get started.
   - Id: Interview.interviewDialog
     Lines:
-    - Speaker: "Hiring Manager"
-      Text: "Alex, today I would like you to showcase your creativity and skills."
-    - Speaker: "Hiring Manager"
-      Text: "I would like you to clean all the whiteboards in this room using any skills necessary."
-    - Speaker: "Hiring Manager"
-      Text: "I may throw in some obstacles along the way just to make things interesting."
-    - Speaker: "Alex"
-      Text: "Sounds good. I'm ready."
-    - Speaker: "Hiring Manager"
-      Text: "Great! You may begin."
+    - Speaker: Hiring Manager
+      Text: Alex, today I would like you to showcase your creativity and skills.
+    - Speaker: Hiring Manager
+      Text: Your task is to clean whiteboards and sort all paper piles.
+    - Speaker: Hiring Manager
+      Text: I may throw in some obstacles along the way just to make things interesting.
+    - Speaker: Alex
+      Text: Sounds good. I'm ready.
   - Id: Interview.hitByChairIntroDialog
     Lines:
-    - Speaker: ""
-      Text: "When you are hit with an office chair, you will lose the ability to use any special skills for 2 seconds."
-    - Speaker: ""
-      Text: "To avoid the chairs, try using Power Dash by pressing SPACE while moving left or right."
+    - Speaker: 
+      Text: Getting hit by a chair makes a bad impression on the manager.
+    - Speaker: 
+      Text: Bow in front of the manager to make up for it.
+    - Speaker: 
+      Text: To avoid the chairs, try using Power Dash by pressing SPACE.
   - Id: Interview.interviewClosingDialog
     Lines:
-    - Speaker: "Hiring Manager"
-      Text: "Congratulations, Alex! You have completed the interview."
-    - Speaker: "Hiring Manager"
-      Text: "Thank you for coming in today! We will be in touch with you shortly."
+    - Speaker: Hiring Manager
+      Text: Congratulations, Alex! You have completed the interview.
+    - Speaker: Hiring Manager
+      Text: Thank you for coming in today! We will be in touch with you shortly.
+  - Id: Company.securityGreeting
+    Lines:
+    - Speaker: Alex
+      Text: Hello, boss! I'll work myself to the bone for this company! Overtime
+        is my love language!
+  - Id: Company.securityBowLearned
+    Lines:
+    - Speaker: 
+      Text: 'New skill acquired: Hard Bow. Press B to bow.'
+    - Speaker: Security Guard
+      Text: Wow! Too bad I'm not the boss!
+  - Id: Company.securityIdentity
+    Lines:
+    - Speaker: Security Guard
+      Text: I'm just the security guard to keep the thieves out.
+    - Speaker: Security Guard
+      Text: 'If you''re looking for the boss, head down and take the elevator up. '
+  - Id: Company.diamondTheft
+    Lines:
+    - Speaker: Thief
+      Text: "Ha-ha! It\u2019s mine now!"
+  - Id: Company.securityChase
+    Lines:
+    - Speaker: Security
+      Text: Give it back!!!!
+  - Id: Company.securityAlert
+    Lines:
+    - Speaker: PA System
+      Text: Security alert! Security alert! Security measures are now active in the
+        exhibition hall.
+    - Speaker: PA System
+      Text: 'Laser turrets are now targeting intruders. Stay clear of their fire. '
+    - Speaker: Alex
+      Text: What?! I have to dodge the lasers and get to the elevator!
   Levels:
   - Id: 0
     Scene: Opening
@@ -169,12 +200,12 @@ MonoBehaviour:
   - Id: 2
     Scene: Level2
     Next: 3
-    UseTransition: 1
+    UseTransition: 0
     Stage: 2
   - Id: 3
-    Scene: Level3Cutscene
+    Scene: Level3
     Next: 4
-    UseTransition: 1
+    UseTransition: 0
     Stage: 3
   - Id: 4
     Scene: LevelFinal

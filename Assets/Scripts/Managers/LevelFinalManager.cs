@@ -5,6 +5,7 @@ using UnityEngine;
 public class LevelFinalManager : MonoBehaviour
 {
     [SerializeField] private PlayerController _player;
+    [SerializeField] private Collider2D _walkableArea;
     [SerializeField] private HiringManager _hiringManager;
     [SerializeField] private OfficeChairSpawner _chairSpawner;
 
@@ -12,11 +13,20 @@ public class LevelFinalManager : MonoBehaviour
     private Phase _phase;
     private bool _hitByChairIntroCompleted;
     private int _numberOfWhiteboardsCleaned;
+    private PaperPile[] _paperPiles;
+    private readonly System.Collections.Generic.HashSet<PaperPile> _sortedPaperPiles = new System.Collections.Generic.HashSet<PaperPile>();
     private static GameplayUIService UI => CareerQuestArchitecture.Interface.GetUtility<GameplayUIService>();
 
     private void Start()
     {
+        _paperPiles = System.Array.FindAll(FindObjectsByType<PaperPile>(FindObjectsSortMode.None),
+            pile => pile.gameObject.scene == gameObject.scene);
+        foreach (var pile in _paperPiles) pile.Sorted += OnPaperPileSorted;
+        _player.Movement.SetWalkableArea(_walkableArea);
+        _player.Actions.SetEnabled(AbilityId.Dash, false);
+        _player.Actions.SetEnabled(AbilityId.Bow, true);
         UI.OpenFor(_player);
+        UI.SetMission(string.Empty);
         _chairSpawner.StopSpawning();
         PlayDialogue("Interview.introDialog", () =>
         {
@@ -32,17 +42,21 @@ public class LevelFinalManager : MonoBehaviour
         {
             if (_phase != Phase.Briefing) return;
             _phase = Phase.Active;
+            foreach (var pile in _paperPiles) pile.SetTaskActive(true);
+            UpdateMission();
             _player.Actions.SetEnabled(AbilityId.Sneeze, true);
             _player.Actions.SetEnabled(AbilityId.Wave, true);
-            _player.Actions.SetEnabled(AbilityId.Dash, true);
             CareerQuestArchitecture.Interface.SendCommand(new ControlTimerCommand(TimerOperation.Play));
             _chairSpawner.StartSpawning();
         });
     }
     public void StartHitByChairIntroDialog()
     {
-        if (_hitByChairIntroCompleted || _phase != Phase.Active) return;
+        if (_phase != Phase.Active) return;
+        _hiringManager.RecordChairHit();
+        if (_hitByChairIntroCompleted) return;
         _hitByChairIntroCompleted = true;
+        _player.Actions.SetEnabled(AbilityId.Dash, true);
         _chairSpawner.StopSpawning();
         PlayDialogue("Interview.hitByChairIntroDialog", () =>
         {
@@ -51,7 +65,30 @@ public class LevelFinalManager : MonoBehaviour
     }
     public void UpdateWhiteboardTask()
     {
-        if (_phase != Phase.Active || ++_numberOfWhiteboardsCleaned < 3) return;
+        if (_phase != Phase.Active) return;
+        _numberOfWhiteboardsCleaned++;
+        UpdateMission();
+        TryCompleteInterview();
+    }
+    private void OnPaperPileSorted(PaperPile pile)
+    {
+        if (_phase != Phase.Active || !_sortedPaperPiles.Add(pile)) return;
+        UpdateMission();
+        TryCompleteInterview();
+    }
+    private void UpdateMission() => UI.SetMission(
+        $"Clean whiteboards: {_numberOfWhiteboardsCleaned}/3 | Sort paper piles: {_sortedPaperPiles.Count}/{_paperPiles.Length}");
+
+    private void OnDestroy()
+    {
+        if (_paperPiles == null) return;
+        foreach (var pile in _paperPiles)
+            if (pile != null) pile.Sorted -= OnPaperPileSorted;
+    }
+    private void TryCompleteInterview()
+    {
+        if (_phase != Phase.Active || _numberOfWhiteboardsCleaned < 3 ||
+            _sortedPaperPiles.Count < _paperPiles.Length) return;
         _phase = Phase.Closing;
         _chairSpawner.StopSpawning();
         _hiringManager.MoveCloseToPlayer(_player.transform);

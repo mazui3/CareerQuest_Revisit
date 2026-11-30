@@ -44,7 +44,7 @@ foreach ($taskAction in @('Sneeze','Wave','Dash')) {
         throw ('Action definition is not directly assigned: ' + $taskAction)
     }
 }
-foreach ($taskField in @('_moveSpeed','_blockDuration','_collisionImpactThreshold','HorizontalDashForce','VerticalDashForce')) {
+foreach ($taskField in @('_moveSpeed','HorizontalDashForce','VerticalDashForce')) {
     $taskValueMatch = [regex]::Match($taskController, ('(?m)^    ' + $taskField + ': ([^\r\n]+)'))
     if (!$taskValueMatch.Success) { throw ('Player module setting was not migrated: ' + $taskField) }
     $taskValue = [float]::Parse($taskValueMatch.Groups[1].Value, [Globalization.CultureInfo]::InvariantCulture)

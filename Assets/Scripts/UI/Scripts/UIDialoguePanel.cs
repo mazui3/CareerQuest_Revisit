@@ -28,17 +28,18 @@ namespace QFramework.Example
         protected override void Render()
         {
             _motion?.SetVisible(Dialogue.IsActive);
+            if (NameText != null)
+            {
+                NameText.text = Dialogue.CurrentSpeaker;
+                NameText.transform.parent.gameObject.SetActive(
+                    Dialogue.IsActive && !string.IsNullOrEmpty(Dialogue.CurrentSpeaker));
+            }
             if (!Dialogue.IsActive)
             {
                 _reveal?.Kill();
                 _reveal = null;
                 _renderedLine = null;
                 return;
-            }
-            if (DialogName != null)
-            {
-                DialogName.text = Dialogue.CurrentSpeaker;
-                DialogName.gameObject.SetActive(!string.IsNullOrEmpty(Dialogue.CurrentSpeaker));
             }
             if (DialogText == null || _renderedLine == Dialogue.CurrentLine) return;
             _renderedLine = Dialogue.CurrentLine;

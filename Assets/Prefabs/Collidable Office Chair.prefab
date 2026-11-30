@@ -77,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300000, guid: 590e57986e24be04f90acd2e0abaddb2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d1ee4fad7f0e78047af566a3a961adf3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -198,3 +198,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pushForce: 18
+  _lifetime: 3
+  _fadeDuration: 0.5

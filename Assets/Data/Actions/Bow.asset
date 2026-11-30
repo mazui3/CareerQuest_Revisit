@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c260ad17e0843daacc517d12dd7221e, type: 3}
+  m_Name: Bow
+  m_EditorClassIdentifier: 
+  Id: 3
+  Duration: 1.8
+  EffectDelay: 0.5
+  Cooldown: 1
+  Movement: 1
+  BlocksMovement: 1
+  BlocksJump: 1
+  AnimationTrigger: Bow
+  AnimationBool: 
+  StartSound: {fileID: 8300000, guid: e4ae48388c2b432eb26acda5fa7d8b57, type: 3}
+  SoundVolume: 1

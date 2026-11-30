@@ -546,7 +546,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -695,6 +695,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 9a209130-83e4-48c4-a012-fec8bd679ab2
     m_ActionName: Player/Dash[/Keyboard/shift]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1077020468534594466}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: OnBow
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 30990184-7ef2-465f-908d-ddb8d407af5c
+    m_ActionName: Player/Bow[/Keyboard/b]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -715,13 +731,17 @@ MonoBehaviour:
   _appearance: {fileID: 7090000000000000002}
   _movement:
     _moveSpeed: 5
+    _footPoint: {fileID: 5101290811342171680}
   _abilityStatus:
-    _blockDuration: 2
-    _collisionImpactThreshold: 10
     OnHitByChair:
       m_PersistentCalls:
         m_Calls: []
+  _shock:
+    _animation: {fileID: 7400000, guid: 82654e99af6dd8d4687e860dc6253bbf, type: 2}
+    _sound: {fileID: 8300000, guid: fca4262cc29446ebadc57c176417b8a3, type: 3}
+    _soundVolume: 1
   _actionSettings:
+    Bow: {fileID: 11400000, guid: 7985386fa83c41c8872e0412cb3102fc, type: 2}
     Sneeze: {fileID: 11400000, guid: d1e93d1b18dc43e98cf1da54c3293b57, type: 2}
     Wave: {fileID: 11400000, guid: a70b408506834086b341dc80c7c81a25, type: 2}
     Dash: {fileID: 11400000, guid: 23b02f33a9d547e99a86b2b2254a286a, type: 2}
@@ -737,8 +757,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd758cdf308b5424c9fbaf9bf6cb1687, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   _default:
     Sprite: {fileID: 1190618594693531712}
     Animator: {fileID: 1942198048506396968}

@@ -48,6 +48,15 @@ internal static partial class Regression
         actions.Tick(2.81f);
         Check(!actions.IsPerforming && !actions.CanPerform(AbilityId.Dash, moving, 2.81f), "dash ends by duration without waiting for any collision");
         Check(actions.CanPerform(AbilityId.Dash, moving, 4), "dash cooldown expires independently of its execution");
+        var flight = Actions();
+        flight.SetEnabled(AbilityId.Dash, true);
+        flight.TryPerform(AbilityId.Dash, stationary, 0, true);
+        flight.Tick(3, false);
+        Check(flight.IsPerforming && flight.BlocksMovement,
+            "airborne dash stays active past its duration until landing");
+        flight.Cancel(ActionEndReason.Completed);
+        Check(!flight.IsPerforming && !flight.BlocksMovement,
+            "landing completes airborne dash and releases movement");
         actions.TryPerform(AbilityId.Dash, moving, 4);
         actions.Cancel(ActionEndReason.Collision);
         Check(!actions.IsPerforming && Near(actions.CooldownRemaining(AbilityId.Dash, 4.1f), 1.9f), "collision ends dash early without refunding cooldown");

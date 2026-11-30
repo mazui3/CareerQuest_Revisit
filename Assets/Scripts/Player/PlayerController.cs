@@ -12,6 +12,7 @@ public sealed class PlayerController : MonoBehaviour
     [SerializeField] private PlayerMovement _movement = new PlayerMovement();
     [SerializeField] private PlayerAbilityStatus _abilityStatus = new PlayerAbilityStatus();
     [SerializeField] private PlayerActionSettings _actionSettings = new PlayerActionSettings();
+    [SerializeField] private PlayerShock _shock = new PlayerShock();
     private PlayerInput _playerInput;
     private PlayerInputMode _inputMode;
     private PlayerActionController _actions;
@@ -24,6 +25,7 @@ public sealed class PlayerController : MonoBehaviour
     public PlayerActionController Actions => _actions;
     public PlayerMovement Movement => _movement;
     public PlayerInteract Interaction => _interaction;
+    public PlayerShock Shock => _shock;
     public Rigidbody2D Body { get; private set; }
     public bool GameplayEnabled => _initialized && isActiveAndEnabled && _inputMode.GameplayEnabled;
     private GameSessionModel Session => CareerQuestArchitecture.Interface.GetModel<GameSessionModel>();
@@ -47,6 +49,7 @@ public sealed class PlayerController : MonoBehaviour
         _interaction = new PlayerInteract(this);
         _abilityStatus.Initialize(_appearance);
         _actions = new PlayerActionController(this, _actionSettings);
+        _shock.Initialize(this);
         _initialized = true;
     }
 
@@ -70,6 +73,7 @@ public sealed class PlayerController : MonoBehaviour
         _abilityStatus.Tick();
         _movement.Tick();
         _interaction.Tick();
+        _shock.Tick();
     }
     private void FixedUpdate() { if (_initialized) _movement.FixedTick(); }
     private void OnDisable()
@@ -77,6 +81,7 @@ public sealed class PlayerController : MonoBehaviour
         if (!_initialized) return;
         // Keep nearby colliders when only this component is disabled; relay their exits below.
         bool clearTargets = !gameObject.activeInHierarchy;
+        _shock.Reset();
         _actions.Reset(clearTargets);
         _movement.Reset();
         _interaction.Reset(clearTargets);
@@ -104,11 +109,17 @@ public sealed class PlayerController : MonoBehaviour
     }
 
     // PlayerInput binds here; ordinary C# modules own the implementation.
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (_initialized) _abilityStatus.ExitCollision(collision);
+    }
+
     public void OnMove(InputAction.CallbackContext context)
     {
         if (_initialized) _movement.SetMoveInput(GameplayEnabled ? context.ReadValue<Vector2>() : Vector2.zero);
     }
     public void OnSneeze(InputAction.CallbackContext context) => Perform(context, AbilityId.Sneeze);
+    public void OnBow(InputAction.CallbackContext context) => Perform(context, AbilityId.Bow);
     public void OnWave(InputAction.CallbackContext context) => Perform(context, AbilityId.Wave);
     public void OnDash(InputAction.CallbackContext context) => Perform(context, AbilityId.Dash);
     private void Perform(InputAction.CallbackContext context, AbilityId action)
